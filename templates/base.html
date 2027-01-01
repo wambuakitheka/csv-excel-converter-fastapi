@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Spreadsheet Tools{% endblock %} | WambuLabs</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+<div class="wrap topbar">
+<a class="brand" href="/">WambuLabs <span>Spreadsheet Tools</span></a>
+
+<nav>
+<a href="/" class="{% if page == 'dashboard' %}active{% endif %}">Dashboard</a>
+<a href="/csv-to-excel" class="{% if page == 'csv' %}active{% endif %}">CSV to Excel</a>
+<a href="/excel-to-csv" class="{% if page == 'excel' %}active{% endif %}">Excel to CSV</a>
+<a href="/inspect" class="{% if page == 'inspect' %}active{% endif %}">Inspector</a>
+<a href="/help" class="{% if page == 'help' %}active{% endif %}">Help</a>
+</nav>
+</div>
+</header>
+
+<main class="wrap">
+{% block content %}{% endblock %}
+</main>
+
+<footer>WambuLabs &middot; Spreadsheet Tools &middot; FastAPI</footer>
+<script src="/static/app.js"></script>
+
+</body>
+</html>

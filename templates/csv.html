@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}CSV to Excel{% endblock %}
+
+{% block content %}
+<div class="page-title">
+<h1>CSV to Excel</h1>
+<p>Convert a CSV file to a downloadable XLSX workbook.</p>
+</div>
+
+<div class="two-columns">
+
+<section class="panel">
+<h2>Select CSV file</h2>
+
+<form action="/convert/csv-to-excel" method="post"
+      enctype="multipart/form-data" data-download="converted.xlsx">
+
+<label for="file">CSV file</label>
+<input type="file" name="file" id="file" accept=".csv" required>
+
+{% include "delimiter.html" %}
+
+<button type="submit">Convert to Excel</button>
+<p class="status" role="status" data-status></p>
+
+</form>
+</section>
+
+<aside class="panel">
+<h2>Conversion details</h2>
+<ul>
+<li>UTF-8 input supported.</li>
+<li>Leading zeros are preserved.</li>
+<li>Cell values are written as text.</li>
+<li>Formula-like values are not executed.</li>
+</ul>
+<a href="/inspect">Preview your file first</a>
+</aside>
+
+</div>
+{% endblock %}

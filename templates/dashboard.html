@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<section class="hero">
+<h1>Spreadsheet Tools</h1>
+<p>Convert, export and inspect spreadsheets without uploading them to a third-party service.</p>
+</section>
+
+<div class="grid">
+<a class="tool" href="/csv-to-excel">
+<div class="format">CSV → XLSX</div>
+<h2>CSV to Excel</h2>
+<p>Convert delimited text files into Excel workbooks while preserving text values.</p>
+<span>Open converter →</span>
+</a>
+
+<a class="tool" href="/excel-to-csv">
+<div class="format">XLSX → CSV</div>
+<h2>Excel to CSV</h2>
+<p>Export a selected worksheet using your preferred CSV delimiter.</p>
+<span>Open converter →</span>
+</a>
+
+<a class="tool" href="/inspect">
+<div class="format">Preview</div>
+<h2>File Inspector</h2>
+<p>Examine worksheet names, dimensions and the first rows of your spreadsheet.</p>
+<span>Inspect a file →</span>
+</a>
+</div>
+
+<section class="panel">
+<h2>Supported files</h2>
+
+<div class="grid">
+<div><strong>CSV</strong><p class="muted">UTF-8, comma, semicolon or tab-separated text.</p></div>
+<div><strong>XLSX</strong><p class="muted">Standard Excel workbooks.</p></div>
+<div><strong>5 MiB</strong><p class="muted">Maximum upload size.</p></div>
+</div>
+
+<a href="/help">Read the conversion guide</a>
+</section>
+{% endblock %}

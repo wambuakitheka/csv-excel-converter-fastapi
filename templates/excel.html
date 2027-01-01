@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Excel to CSV{% endblock %}
+
+{% block content %}
+<div class="page-title">
+<h1>Excel to CSV</h1>
+<p>Export a worksheet from an XLSX workbook.</p>
+</div>
+
+<div class="two-columns">
+
+<section class="panel">
+<h2>Select workbook</h2>
+
+<form action="/convert/excel-to-csv" method="post"
+      enctype="multipart/form-data" data-download="converted.csv">
+
+<label for="file">Excel workbook</label>
+<input type="file" name="file" id="file" accept=".xlsx" required>
+
+<label for="sheet">Worksheet number</label>
+<input type="number" name="sheet" id="sheet" min="1" value="1" required>
+<p class="muted">Worksheets are numbered from 1.</p>
+
+{% include "delimiter.html" %}
+
+<button type="submit">Convert to CSV</button>
+<p class="status" role="status" data-status></p>
+
+</form>
+</section>
+
+<aside class="panel">
+<h2>Export details</h2>
+<ul>
+<li>Export one worksheet at a time.</li>
+<li>UTF-8 CSV output.</li>
+<li>Uses cached formula results when available.</li>
+<li>Formatting and charts are not included.</li>
+</ul>
+<a href="/inspect">Inspect worksheet names</a>
+</aside>
+
+</div>
+{% endblock %}

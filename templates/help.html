@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Help{% endblock %}
+
+{% block content %}
+<div class="page-title">
+<h1>Help and conversion guide</h1>
+<p>Supported formats, limits and data handling.</p>
+</div>
+
+<section class="panel">
+<h2>File formats</h2>
+<p>Use UTF-8 CSV files or standard XLSX workbooks. Legacy XLS and macro-enabled XLSM files are unsupported.</p>
+
+<h2>Application limits</h2>
+<ul>
+<li>Maximum upload: 5 MiB.</li>
+<li>Maximum worksheet: 10,000 rows, 100 columns and 250,000 cells.</li>
+<li>Expanded XLSX archive: 30 MiB.</li>
+</ul>
+
+<h2>Data preservation</h2>
+<p>CSV fields are imported as text. Excel exports use stored cell values, not styles, charts or formula calculations.</p>
+
+<p>Formula-like text exported to CSV receives an apostrophe prefix to reduce spreadsheet formula-injection risks. This can intentionally change the exported text representation.</p>
+
+<h2>Privacy</h2>
+<p>Files are processed temporarily and are not added to a permanent upload directory. This application is intended for local use.</p>
+</section>
+{% endblock %}

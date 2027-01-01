@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}File Inspector{% endblock %}
+
+{% block content %}
+<div class="page-title">
+<h1>File Inspector</h1>
+<p>Check your spreadsheet before converting it.</p>
+</div>
+
+<section class="panel">
+
+{% if error %}
+<div class="error">{{ error }}</div>
+{% endif %}
+
+<form action="/inspect" method="post" enctype="multipart/form-data">
+<div class="grid">
+<div>
+<label for="file">CSV or Excel file</label>
+<input type="file" name="file" id="file" accept=".csv,.xlsx" required>
+</div>
+
+<div>
+{% include "delimiter.html" %}
+</div>
+
+<div>
+<label for="sheet">Worksheet number (Excel)</label>
+<input type="number" name="sheet" id="sheet" min="1" value="1" required>
+</div>
+</div>
+
+<button type="submit">Inspect file</button>
+</form>
+</section>
+
+{% if result %}
+<div class="grid">
+<section class="panel">
+<div class="muted">Rows</div>
+<div class="metric">{{ result.row_count }}</div>
+</section>
+
+<section class="panel">
+<div class="muted">Columns</div>
+<div class="metric">{{ result.column_count }}</div>
+</section>
+
+<section class="panel">
+<div class="muted">Worksheets</div>
+<div class="metric">{{ result.sheets|length or 1 }}</div>
+</section>
+</div>
+
+{% if result.sheets %}
+<section class="panel">
+<h2>Workbook worksheets</h2>
+<ol>
+{% for sheet in result.sheets %}
+<li>{{ sheet }}</li>
+{% endfor %}
+</ol>
+</section>
+{% endif %}
+
+<section class="panel">
+<h2>Data preview</h2>
+<p class="muted">Showing up to 15 rows and 20 columns.</p>
+
+<div class="scroll">
+<table>
+<tbody>
+{% for row in result.preview %}
+<tr>
+<th>{{ loop.index }}</th>
+{% for cell in row %}
+<td>{{ cell }}</td>
+{% endfor %}
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</section>
+
+{% endif %}
+{% endblock %}
